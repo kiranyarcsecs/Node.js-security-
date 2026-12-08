@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Secure Login System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="dashboard-wrapper">
+    <section class="dashboard-card">
+      <!-- Top Navigation Bar -->
+      <header class="dashboard-topbar">
+        <div class="topbar-brand">
+          <div class="topbar-icon" aria-hidden="true">🛡️</div>
+          <div>
+            <h2>Secure Portal</h2>
+            <span>Session-Protected Workspace</span>
+          </div>
+        </div>
+
+        <button type="button" id="logoutBtn" class="btn btn-danger">
+          <span>Log Out</span>
+        </button>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <div class="dashboard-body">
+        <div id="alertBox" class="alert" role="alert" aria-live="polite"></div>
+
+        <div class="welcome-banner">
+          <div>
+            <h1 id="welcomeHeading">Welcome, Loading...</h1>
+            <p>Your account session is active and protected by HTTP-only cookies.</p>
+          </div>
+          <div class="status-pill" id="loginStatusBadge">
+            <span class="status-dot"></span>
+            <span id="loginStatusText">Authenticated</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Account Details Grid -->
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Account Holder</div>
+            <div class="info-value" id="userFullName">—</div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-label">Registered Email</div>
+            <div class="info-value" id="userEmail">—</div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-label">Account ID</div>
+            <div class="info-value" id="userId">—</div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-label">Member Since</div>
+            <div class="info-value" id="memberSince">—</div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-label">Current Session Started</div>
+            <div class="info-value" id="loginTime">—</div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-label">Session Expires</div>
+            <div class="info-value" id="sessionExpires">—</div>
+          </div>
+        </div>
+
+        <div class="security-note">
+          <strong>Security Active:</strong> Your password is encrypted with bcrypt in MySQL, session state is verified server-side, and cache headers prevent unauthorized back-button access after logout.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

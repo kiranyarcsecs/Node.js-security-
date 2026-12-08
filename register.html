@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | Secure Login System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <div class="brand-header">
+        <div class="brand-badge" aria-hidden="true">🛡️</div>
+        <h1>Create Account</h1>
+        <p>Register for a protected personal workspace</p>
+      </div>
+
+      <!-- Alert banner for validation & server messages -->
+      <div id="alertBox" class="alert" role="alert" aria-live="polite"></div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              class="form-control"
+              placeholder="Jane Doe"
+              autocomplete="name"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="jane@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control has-toggle"
+              placeholder="Create a strong password"
+              autocomplete="new-password"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="password"
+              aria-label="Show password"
+              title="Show or hide password"
+            >
+              👁️
+            </button>
+          </div>
+
+          <!-- Real-time Password Strength Indicator -->
+          <div class="strength-container">
+            <div class="strength-bars" aria-hidden="true">
+              <div class="strength-bar" id="bar1"></div>
+              <div class="strength-bar" id="bar2"></div>
+              <div class="strength-bar" id="bar3"></div>
+              <div class="strength-bar" id="bar4"></div>
+            </div>
+            <div class="strength-text">
+              <span>Password Strength:</span>
+              <span id="strengthLabel">Not entered</span>
+            </div>
+            <ul class="password-checklist" id="passwordChecklist">
+              <li id="ruleLength"><span class="check-dot"></span>8+ characters</li>
+              <li id="ruleUpper"><span class="check-dot"></span>Uppercase (A-Z)</li>
+              <li id="ruleLower"><span class="check-dot"></span>Lowercase (a-z)</li>
+              <li id="ruleNumber"><span class="check-dot"></span>Number (0-9)</li>
+              <li id="ruleSpecial"><span class="check-dot"></span>Special (!@#$...)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              class="form-control has-toggle"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="confirmPassword"
+              aria-label="Show confirm password"
+              title="Show or hide password"
+            >
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="registerBtn" class="btn btn-primary">
+          <span>Create Account</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="/index.html">Sign in here</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/register.js"></script>
+</body>
+</html>
